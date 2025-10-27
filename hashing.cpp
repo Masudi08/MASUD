@@ -7,7 +7,6 @@
 
 #include<iostream>
 #include <string>
-#include<iomanip>
 #include<sstream>
 using namespace std;
 string generate_hash(string data){
@@ -25,6 +24,7 @@ string generate_hash(string data){
             newdata[i]=newdata[i]+shifter;
         }
         int decimal_equivalent=static_cast<int>(newdata[i]);
+        
         stringstream ss;
         ss<<hex<<decimal_equivalent;
         final_string+=ss.str();
@@ -33,12 +33,4 @@ string generate_hash(string data){
         final_string=final_string.substr(0,48);
     }
     return final_string;
-}
-int main(){
-    string data;
-    cout<<"Enter your password"<<endl;
-    getline(cin,data);
-    string hash=generate_hash(data);
-    cout<<"Hash: "<<hash<<endl;
-    return 0;
 }
